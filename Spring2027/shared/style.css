@@ -11,7 +11,7 @@
   --red-alert:     #ff3c3c;
   --blue-info:     #00aaff;
   --text-primary:  #c9d1d9;
-  --text-dim:      #6e7681;
+  --text-dim:      #9aa4af;
   --border:        #30363d;
   --font: 'IBM Plex Mono', 'Courier New', monospace;
 }
@@ -644,7 +644,7 @@ code { background: var(--bg-editor); border: 1px solid var(--border); padding: 1
 .quiz-option:hover:not(:disabled) { border-color: var(--amber); color: var(--amber); }
 .quiz-option.correct { border-color: var(--green-primary); color: var(--green-primary); background: rgba(0,255,65,0.06); }
 .quiz-option.wrong { border-color: var(--red-alert); color: var(--red-alert); background: rgba(255,60,60,0.06); animation: shake 0.4s ease; }
-.quiz-option:disabled { cursor: not-allowed; opacity: 0.6; }
+.quiz-option:disabled { cursor: not-allowed; opacity: 0.85; }
 
 @keyframes shake {
   0%, 100% { transform: translateX(0); }
@@ -706,3 +706,12 @@ strong { color: var(--text-primary); font-weight: 700; }
 .code-block pre code, .code-block code { background: none; border: 0; padding: 0; font: inherit; }
 .concept-card { min-width: 0; overflow-wrap: anywhere; }
 .panel { overflow-x: auto; }
+.mission-label { font-size: 0.72rem; }
+.panel-title { margin-top: 0; }
+.copy-btn:focus-visible { opacity: 1; }
+.cm-s-dracula span.cm-comment { color: #9aa4d0; }
+.editor-help { margin: 0 0 6px; font-size: 0.85em; color: var(--text-dim); }
+.quiz-result { margin: 8px 0 0; }
+#mission-content:focus { outline: none; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[aria-disabled="true"] { opacity: 0.6; cursor: not-allowed; }

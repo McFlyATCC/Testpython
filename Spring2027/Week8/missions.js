@@ -40,7 +40,7 @@ function w8AfterCards(key, html) { return '<div id="' + key + '-question-panel" 
 const WEEK = {
   number: 8,
   operation: 'OPERATION: SHIP IT',
-  opens: 'MON MAR 1, 2027',
+  opens: 'MON MAR 1, 2027 (EARLY ACCESS FEB 21)',
   due: 'FRI MAR 5, 2027, 11:59 PM CENTRAL',
   completeText: 'OPERATION: SHIP IT complete. You practiced every skill the final package needs. Now do it in your own repo: tests and hardening by Tuesday, repo link by Wednesday, everything submitted by Friday, March 5. Outstanding work, Analyst.',
 
@@ -58,7 +58,7 @@ const WEEK = {
             <div class="concept-card"><h3>Part B: Final Submission Package (65 points)</h3>
               <p>Final GitHub repository (30), a 3-5 minute demo video (15), <code>AI_USAGE.md</code> (10), and a reflection with four questions (10).</p></div>
           </div>
-          <p>Keep the project you started in Week 7. The Security Track and the Everyday Track have the same requirements, points, and rubric. The sample tools in these missions are a <strong>Security Log Correlation Engine</strong> and a <strong>Library Checkout Tracker</strong>. The switch at the top of the page changes the challenges.</p>`) +
+          <p>Keep the project you started in Week 7. The Security Track and the Everyday Track have the same requirements, points, and rubric. The sample tools in these missions are a <strong>Threat Log Triage</strong> tool and a <strong>Library Checkout Tracker</strong>. They are smaller than the Week 7 samples, so do not redesign your tool to match them. The switch at the top of the page changes the challenges.</p>`) +
         w8Panel('blue', 'Your Five Days', `
           <table><thead><tr><th>Day</th><th>Work</th><th>Done by 11:59 pm Central</th></tr></thead><tbody>
             <tr><td>Mon,&nbsp;Mar&nbsp;1</td><td>Part A: tests</td><td></td></tr>
@@ -67,7 +67,8 @@ const WEEK = {
             <tr><td>Thu,&nbsp;Mar&nbsp;4</td><td>Part B: peer reviews, AI log, reflection</td><td></td></tr>
             <tr><td><strong>Fri,&nbsp;Mar&nbsp;5</strong></td><td>Peer fixes, last check, submit</td><td><strong>One package, two peer reviews, Final Quiz</strong></td></tr>
           </tbody></table>
-          <div class="hint-box"><strong>There is no weekend after this deadline.</strong> Friday, March 5 is the last day of the course. If something breaks, message your instructor by Thursday.</div>`) +
+          <div class="hint-box"><strong>There is no weekend after this deadline.</strong> Friday, March 5 is the last day of the course. If something breaks, message your instructor by Thursday.</div>
+          <p>Peer review is graded separately from the capstone: 100 points, the whole Discussions part of your grade (10%). 20 points for posting your repo link by Wednesday, March 3; 40 points for each of two reviews by Friday, March 5.</p>`) +
         w8Panel('red', 'What Week 8 Is NOT', `
           <ul class="list">
             <li><strong>NOT adding features.</strong> New features without tests make the project harder to defend, not better.</li>
@@ -912,9 +913,9 @@ assert "INFO    | Loaded 2 valid checkouts" in STDOUT, "Leave the logging setup 
           </ul>
           <p>AI can review it: "Review this README for clarity. Do NOT add features that do not exist." Then run every command yourself. The README is documentation, not marketing.</p>`) +
         w8Panel('', 'The Clean Checkout Test', `
-          <p>This is the most honest test you have. Push your work, then become a stranger:</p>` +
-          w8Code('bash', String.raw`cd ~/Desktop
-git clone https://github.com/yourusername/your-project.git test-clone
+          <p>This is the most honest test you have. Push your work, then test it like someone who has never seen it.</p>
+          <p>First leave your capstone folder. Windows (Command Prompt): <code>cd %USERPROFILE%</code>. Mac or Linux (Terminal): <code>cd ~</code>. Check that you are outside your capstone folder before you clone. On a Mac, type <code>python3</code> to make the <code>venv</code>. Run these lines one at a time:</p>` +
+          w8Code('bash', String.raw`git clone https://github.com/yourusername/your-project.git test-clone
 cd test-clone
 python -m venv venv
 source venv/bin/activate        # Windows: venv\Scripts\activate
@@ -1136,7 +1137,7 @@ assert '"overdue_count": 2' in STDOUT, "Keep the last two lines, which build the
       briefing: 'Part A is done. Part B is packaging. Audit the repository first, then post it for peer review by Wednesday. Do not record a single frame of video until the repo is clean and the tests pass.',
       render() {
         return w8Panel('blue', 'Repository Audit (30 of the 65 points)', `
-          <p>The question is no longer "does it run?" It is "could someone else pick this up?" Open all six cards.</p>` +
+          <p>The question is no longer "does it run?" It is "could someone else use and change this?" Open all six cards.</p>` +
           w8Cards('SHARE', [
             ['Source Code', '12 POINTS', 'Clean, commented, organized. No commented-out blocks, no debug prints, no vague TODOs. A docstring on every class and public function. Delete old code with confidence: Git keeps the history.'],
             ['Tests', '8 POINTS', 'Run <code>pytest -v</code> one more time before you record anything. All green. Any data file the tests use is committed.'],
@@ -1158,12 +1159,13 @@ def summarize_checkouts(checkouts):
     # A set removes repeats; sorted() keeps the order the same on every run
     ...`)) +
           w8Panel('amber', 'Peer Review: Post Wednesday, Review by Friday', `
-            <p><strong>By Wednesday, March 3:</strong> post your repo link in <strong>GitHub Links and Peer Review</strong>, with one sentence on what the tool does and one thing you want feedback on. Open the link in a private browser window first. A private repo cannot be reviewed.</p>
+            <p>Peer review is graded separately from the capstone: 100 points, the whole Discussions part of your grade (10%). 20 points for posting your repo link by Wednesday, March 3; 40 points for each of two reviews by Friday, March 5.</p>
+            <p><strong>By Wednesday, March 3:</strong> post your repo link in <strong>GitHub Links and Peer Review</strong>, with one or two sentences on what your tool does and one thing you want feedback on. Open the link in a private browser window first. A private repo cannot be reviewed.</p>
             <p><strong>By Friday, March 5:</strong> review two classmates' projects, from either track. Clone, follow the README, run the tool and the tests, then write:</p>
             <ol>
-              <li>What worked</li>
-              <li>Where the README or tool tripped you up</li>
-              <li>One specific improvement</li>
+              <li>What worked when you followed the README</li>
+              <li>What was unclear or stopped you in the README or the tool</li>
+              <li>One specific improvement, and why</li>
             </ol>
             <p>Review on Thursday if you can, so the author has time to use what you found.</p>`) +
           w8Quiz(5, 'Share Check: 2 Questions', [
@@ -1195,7 +1197,7 @@ def summarize_checkouts(checkouts):
 **Why:** A bad record later in the file would get through. I wrote my own loop.
 **Verified:** pytest, plus a run on a file with two broken records.`) + `
           <p>A Security Track entry looks the same with events in place of checkouts. Compare both with this one, which is worth almost nothing: <em>"Used AI to help write tests. It suggested some tests. I used them."</em> No prompt, no decision, no verification.</p>
-          <p>If you hardly used AI, say so and describe what you did instead.</p>`) +
+          <p><strong>Used little or no AI?</strong> You can still earn all 10 points. Log at least three help sources you did use (documentation, a course page, a classmate). For each one, write what you looked up, what you took from it, what you changed or rejected, and how you checked it.</p>`) +
         w8Panel('', 'Reflection: Four Questions, Your Own Voice (10 points)', `
           <p>One or two solid paragraphs each, saved as <code>CVNP2646_W8_LASTNAME_FIRSTNAME.pdf</code>. <strong>AI may not write this part.</strong></p>
           <table><thead><tr><th>Question</th><th>Says nothing</th><th>Says something</th></tr></thead><tbody>
@@ -1203,7 +1205,8 @@ def summarize_checkouts(checkouts):
             <tr><td>Problem Solving</td><td>"I had some bugs but fixed them."</td><td>"My report said 1 critical event when I counted 2. I printed each score next to <code>is_critical()</code>..."</td></tr>
             <tr><td>AI Collaboration</td><td>"AI saved me a lot of time."</td><td>"I rejected a validator that only looked at the first record..."</td></tr>
             <tr><td>Future Improvements</td><td>"I would add more features."</td><td>"I would move the 21-day limit into a JSON config file, so a volunteer can change it..."</td></tr>
-          </tbody></table>`) +
+          </tbody></table>
+          <p>For the AI Collaboration question: if you used little or no AI, write about why you worked without it. That earns full points too.</p>`) +
         w8Quiz(6, 'Write-Up Check: 3 Questions', [
           ['Which log entry shows judgment?', [
             '"Used Copilot for the testing section."',
@@ -1382,7 +1385,7 @@ assert len(str(AI_LOG.get("why", "")).split()) >= 5, "Write a full sentence in A
             <tr><td><strong>Live demo</strong><br>3 to 4 minutes</td><td>Run on a file with two broken events, open the report, show <code>is_critical()</code>, run the tests.</td><td>Run on a file with two broken records, open the report, show <code>is_overdue()</code>, run the tests.</td></tr>
             <tr><td><strong>Impact</strong><br>30 seconds</td><td>The analyst starts with a short list.</td><td>The volunteer sends reminders instead of searching.</td></tr>
           </tbody></table>
-          <p>During the live demo, highlight 2 or 3 key features. The whole video stays between 3 and 5 minutes.</p>`) +
+          <p>During the live demo, highlight 2 or 3 key features. The whole video stays between 3 and 5 minutes. Voice only is fine; you do not need to be on camera.</p>`) +
         w8Panel('', 'Before You Press Record', `
           <ul class="list">
             <li>Terminal font 16pt or larger. Notifications off</li>
@@ -1562,11 +1565,11 @@ assert "3 of 5 checkouts are overdue (60%)" in STDOUT, "Keep the lines at the bo
             'Test case ideas', 'Docstring suggestions', 'README wording', 'Your reflection'], 3],
         ]) +
         w8Panel('', 'What You Submit: One Package by Friday, March 5, 11:59 pm Central', `
-          <p>One submission in Brightspace for both parts, 90 points:</p>
+          <p>One submission in Brightspace for both parts, 90 points. Brightspace Grades shows some items on a larger scale. Your percentage stays the same: 80 out of 90 here appears as 160 out of 180 in Grades.</p>
           <ol>
-            <li><strong>GitHub repository link</strong> (or a ZIP of the full project), final version, with <code>README.md</code> at the root, <code>requirements.txt</code>, <code>src/</code>, <code>tests/</code>, sample data, and <code>AI_USAGE.md</code></li>
+            <li><strong>GitHub repository link</strong>, final version, set to Public, with <code>README.md</code> at the root, <code>requirements.txt</code>, <code>src/</code>, <code>tests/</code>, sample data, and <code>AI_USAGE.md</code></li>
             <li><strong>Demo video link</strong>, 3 to 5 minutes (YouTube unlisted or similar)</li>
-            <li><code>CVNP2646_W8_LASTNAME_FIRSTNAME.pdf</code> with your answers to the four reflection questions</li>
+            <li><code>CVNP2646_W8_LASTNAME_FIRSTNAME.pdf</code> with your answers to the four reflection questions, and both links at the top of page 1</li>
           </ol>`) +
         w8Panel('blue', 'Checklist Before You Submit', `
           <h3>Part A: Testing &amp; Documentation (25)</h3>
@@ -1581,14 +1584,14 @@ assert "3 of 5 checkouts are overdue (60%)" in STDOUT, "Keep the lines at the bo
           <ul class="list">
             <li>Code is clean and commented, sample input and output are in <code>data/</code></li>
             <li>The demo shows the problem, a live run, 2 or 3 key features, and the impact</li>
-            <li><code>AI_USAGE.md</code> has statistics, 3 to 5 prompts, 2 or more modified or rejected examples, and how you verified</li>
+            <li><code>AI_USAGE.md</code> has statistics, 3 to 5 prompts, 2 or more modified or rejected examples, and how you verified (or at least three help sources if you used little or no AI)</li>
             <li>All four reflection answers name something specific from your project</li>
           </ul>
           <h3>Also due</h3>
           <ul class="list">
-            <li>Repo link posted in GitHub Links and Peer Review by Wednesday, March 3</li>
-            <li>Two peer reviews by Friday, March 5</li>
-            <li>Final Quiz by Friday, March 5: 50 questions, 90 minutes, Weeks 1 to 6</li>
+            <li>Repo link posted in GitHub Links and Peer Review by Wednesday, March 3 (20 points)</li>
+            <li>Two peer reviews by Friday, March 5 (40 points each)</li>
+            <li>Final Quiz by Friday, March 5: 50 questions, one attempt, 90-minute limit once you start. Every question comes from the Week 1 to 6 quiz pools, so review those quizzes.</li>
             <li>Course-end survey, open through March 5</li>
           </ul>
           <div class="hint-box"><strong>Open both links in a private browser window before you submit.</strong> A link your instructor cannot open cannot be graded.</div>`);

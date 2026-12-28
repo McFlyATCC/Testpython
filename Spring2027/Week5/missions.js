@@ -78,7 +78,7 @@ const WEEK = {
         <tr><td>Wed, Feb 10</td><td></td><td>Part A: scoring, ranking, JSON and text reports</td></tr>
         <tr><td>Thu, Feb 11</td><td>05 to 08</td><td>Part B: lookups, grouping, the 3 required rules</td></tr>
         <tr><td>Fri-Sat, Feb 12-13</td><td>09</td><td>Part B: 2+ AI-assisted rules, both reports, README</td></tr>
-        <tr><td><strong>Sun, Feb 14</strong></td><td></td><td>Record one video, submit one PDF by 11:59 pm Central</td></tr>
+        <tr><td><strong>Sun, Feb 14</strong></td><td></td><td>Record one video, submit one PDF, and take Quiz 5 by 11:59 pm Central</td></tr>
       </tbody>
     </table></div>
     <p>The missions take about 90 minutes in total. Your progress is saved in this browser.</p>
@@ -1838,7 +1838,7 @@ assert "[LOW] Bruno L. (M102): Active member is not in any group" in STDOUT and 
     <ul>
       <li>Your name and your track for each part</li>
       <li>Your GitHub repository link</li>
-      <li>Your video link: one video, 3-6 minutes, covering both parts</li>
+      <li>Your video link: one video, 3-6 minutes, covering both parts. Voice only is fine; you do not need to be on camera.</li>
       <li>One screenshot of each program running (two total)</li>
       <li>A short reflection, 3-5 sentences</li>
     </ul>
@@ -1862,7 +1862,7 @@ assert "[LOW] Bruno L. (M102): Active member is not in any group" in STDOUT and 
       <li>Part B, on the provided files: the three required rules find 10 records, split 5 CRITICAL, 3 HIGH, 2 MEDIUM. Your own rules add to that.</li>
       <li>Part A has at least 11 functions and Part B at least 10, each with a docstring.</li>
       <li>You can explain each scoring factor, how the dictionary join works, and why sets are faster than lists for membership.</li>
-      <li>Quiz 5 covers both parts of this week: 20 questions, 10 from each.</li>
+      <li>Quiz 5 covers both parts of this week: 20 questions, 10 from each, with a 30-minute limit once you start. You may retake it until the due date, and your highest score counts. It uses the Security Track names, so Everyday Track students should review the track key table in the Assignment Guide first.</li>
     </ul>
   </div>`; },
 },

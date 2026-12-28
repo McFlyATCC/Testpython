@@ -22,6 +22,7 @@
 const STORAGE_KEY = 'cvnp2646_s27_w' + WEEK.number;
 const TRACK_KEY = 'cvnp2646_s27_track';
 const MISSIONS = WEEK.missions;
+const PLAIN_KEY = 'cvnp2646_s27_plain';
 const TRACK_NAMES = { security: 'Security Track', everyday: 'Everyday Track' };
 const PYODIDE_URL = 'https://cdn.jsdelivr.net/pyodide/v0.26.2/full/';
 
@@ -101,6 +102,7 @@ function setTrack(track) {
   state.track = track;
   store(TRACK_KEY, track);
   renderTrackSwitch();
+  document.querySelector('.track-btn[data-track="' + track + '"]').focus();
   const host = document.getElementById('challenge-host');
   if (host) renderChallenges(state.currentMission);
 }
@@ -113,6 +115,10 @@ function navigateToMission(id) {
   updateProgress();
   renderMission(id);
   window.scrollTo({ top: 0, behavior: 'smooth' });
+  const main = document.getElementById('mission-content');
+  main.tabIndex = -1;
+  main.setAttribute('aria-label', 'Mission ' + id + ': ' + MISSIONS[id].label);
+  main.focus({ preventScroll: true });
   showBriefing(MISSIONS[id].briefing);
 }
 function completeMission(id) {
@@ -126,16 +132,31 @@ function completeMission(id) {
   updateProgress();
   if (id + 1 < MISSIONS.length) {
     offerNext(id);
+    announce('Mission complete. The Continue button is below.');
   } else {
+    announce(WEEK.completeText);
     showBriefing(WEEK.completeText);
   }
+}
+// One hidden live region per page, so screen readers hear results that appear away from the focus.
+function announce(text) {
+  let live = document.getElementById('live-region');
+  if (!live) {
+    live = document.createElement('div');
+    live.id = 'live-region';
+    live.className = 'visually-hidden';
+    live.setAttribute('role', 'status');
+    document.body.appendChild(live);
+  }
+  live.textContent = '';
+  setTimeout(function () { live.textContent = text; }, 100);
 }
 function offerNext(id) {
   if (document.getElementById('next-mission')) return;
   const panel = document.createElement('div');
   panel.className = 'panel';
   panel.id = 'next-mission';
-  panel.innerHTML = '<div class="panel-accent"></div><div class="panel-title">Mission ' + pad(id) + ' complete</div>' +
+  panel.innerHTML = '<div class="panel-accent"></div><div role="heading" aria-level="2" class="panel-title">Mission ' + pad(id) + ' complete</div>' +
     '<button class="btn-run" type="button">▶ CONTINUE TO MISSION ' + pad(id + 1) + '</button>';
   panel.querySelector('button').addEventListener('click', function () { navigateToMission(id + 1); });
   document.getElementById('mission-content').appendChild(panel);
@@ -168,7 +189,7 @@ function renderMission(id) {
   delete cardState[m.key];
   const content = document.getElementById('mission-content');
   content.innerHTML = '<div class="part-chip">WEEK ' + WEEK.number + ' // PART ' + m.part + ' // MISSION ' + pad(id) + '</div>' +
-    (m.render ? m.render() : '') + (m.challenges ? '<div id="challenge-host"></div>' : '');
+    (m.render ? asHeadings(m.render()) : '') + (m.challenges ? '<div id="challenge-host"></div>' : '');
   if (m.challenges) renderChallenges(id);
   if (m.init) m.init();
   if (state.completedMissions.has(id) && id + 1 < MISSIONS.length) offerNext(id);
@@ -180,6 +201,11 @@ function renderMission(id) {
     content.appendChild(div);
   }
 }
+// Panel titles are divs in missions.js; mark them so screen readers can jump between them.
+function asHeadings(html) {
+  return html.replace(/<div class="panel-title/g, '<div role="heading" aria-level="2" class="panel-title');
+}
+
 function missionSatisfied(id) {
   const m = MISSIONS[id];
   const answers = Object.values(quizState[id] || {});
@@ -194,6 +220,12 @@ function answerQuiz(missionId, questionIdx, btn, isCorrect) {
   q.dataset.idx = questionIdx;
   q.querySelectorAll('.quiz-option').forEach(function (b) { b.disabled = true; });
   btn.classList.add(isCorrect ? 'correct' : 'wrong');
+  const note = document.createElement('p');
+  note.className = 'quiz-result ' + (isCorrect ? 'status-pass' : 'status-fail');
+  note.tabIndex = -1;
+  note.textContent = (isCorrect ? '✓ Correct: ' : '✗ Not correct: ') + btn.textContent;
+  q.appendChild(note);
+  note.focus();
   (quizState[missionId] = quizState[missionId] || {})[questionIdx] = isCorrect;
   const answers = Object.values(quizState[missionId]);
   const m = MISSIONS[missionId];
@@ -202,30 +234,36 @@ function answerQuiz(missionId, questionIdx, btn, isCorrect) {
   if (answers.every(Boolean)) {
     if (status) status.innerHTML = '<span class="status-pass">✓ ALL CORRECT' + (missionSatisfied(missionId) ? '' : '. Now finish the challenge below.') + '</span>';
     if (missionSatisfied(missionId)) completeMission(missionId);
+    else announce('All correct. Now finish the challenge below.');
   } else if (status) {
     status.innerHTML = '<span class="status-fail">✗ Not all correct yet. Re-read the panels above.</span> <button class="btn-reset" type="button">↺ RETRY MISSED QUESTIONS</button>';
     status.querySelector('button').addEventListener('click', function () { retryQuiz(missionId); });
+    announce('Not all correct yet. Use the Retry missed questions button below the questions.');
   }
 }
 function retryQuiz(missionId) {
   document.querySelectorAll('#mission-content .quiz-question').forEach(function (q) {
     if (quizState[missionId][q.dataset.idx] !== false) return;
     delete quizState[missionId][q.dataset.idx];
+    const note = q.querySelector('.quiz-result'); if (note) note.remove();
     q.querySelectorAll('.quiz-option').forEach(function (b) { b.disabled = false; b.classList.remove('wrong', 'correct'); });
   });
   document.getElementById('m' + missionId + '-status').innerHTML = '';
+  const first = document.querySelector('#mission-content .quiz-option:not(:disabled)');
+  if (first) first.focus();
 }
 
 // ===== CONCEPT CARDS =====
 // Reveals #<missionKey>-question-panel once every card has been opened.
 function visitCard(missionKey, cardIdx, total) {
   const card = document.getElementById('card-' + missionKey + '-' + cardIdx);
-  if (card) card.classList.add('visited');
+  if (card) { card.classList.add('visited'); card.setAttribute('aria-pressed', 'true'); }
   const seen = cardState[missionKey] = cardState[missionKey] || new Set();
   const before = seen.size;
   seen.add(cardIdx);
   const status = document.getElementById('card-' + missionKey + '-status');
   if (status) status.textContent = seen.size + ' / ' + total + ' cards reviewed';
+  announce(seen.size + ' of ' + total + ' cards reviewed' + (seen.size >= total ? '. The questions are below.' : ''));
   if (seen.size >= total && before < total) {
     const panel = document.getElementById(missionKey + '-question-panel');
     if (panel) { panel.style.display = 'block'; panel.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
@@ -241,7 +279,12 @@ new MutationObserver(function () {
 
 // ===== HELPERS =====
 function escapeHtml(s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
-function toggleHint(id) { const el = document.getElementById(id); if (el) el.classList.toggle('hidden'); }
+function toggleHint(id, btn) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.classList.toggle('hidden');
+  if (btn) btn.setAttribute('aria-expanded', String(!el.classList.contains('hidden')));
+}
 function copyCode(btn) {
   const pre = btn.closest('.code-block') && btn.closest('.code-block').querySelector('pre');
   navigator.clipboard.writeText(pre ? pre.textContent : '').then(function () {
@@ -312,7 +355,9 @@ async function runPython(code, tests) {
 function createEditor(textareaId, code) {
   const ta = document.getElementById(textareaId);
   ta.value = code;
-  if (typeof CodeMirror === 'undefined') { // CDN blocked: a plain text box still works
+  const plain = typeof CodeMirror === 'undefined' || recall(PLAIN_KEY) === '1';
+  document.getElementById('help-' + textareaId).textContent = plain ? 'Plain text box: Tab moves to the next control. Type 4 spaces to indent.' : 'Keyboard: Tab indents your code. To leave the editor, press Escape, then Tab.';
+  if (plain) { // chosen by the student, or CDN blocked
     state.editors[textareaId] = { getValue: function () { return ta.value; }, setValue: function (v) { ta.value = v; } };
     ta.rows = 16; ta.style.width = '100%';
     return;
@@ -321,6 +366,7 @@ function createEditor(textareaId, code) {
     mode: 'python', theme: 'dracula', lineNumbers: true, indentUnit: 4, tabSize: 4, viewportMargin: Infinity,
     extraKeys: { Tab: function (cm) { cm.execCommand('indentMore'); }, 'Shift-Tab': 'indentLess', Esc: function (cm) { cm.getInputField().blur(); } },
   });
+  state.editors[textareaId].getInputField().setAttribute('aria-label', 'Python code editor. Tab indents. To leave, press Escape, then Tab.');
 }
 
 // ===== CHALLENGES =====
@@ -330,14 +376,14 @@ function renderChallenges(id) {
   host.innerHTML = m.challenges.map(function (c, i) {
     const v = c[state.track];
     return '<div class="panel challenge" id="ch-' + c.id + '"><div class="panel-accent amber"></div>' +
-      '<div class="panel-title amber">Challenge ' + (i + 1) + ': ' + c.title + '<span class="track-chip">' + TRACK_NAMES[state.track] + '</span></div>' +
+      '<div role="heading" aria-level="2" class="panel-title amber">Challenge ' + (i + 1) + ': ' + c.title + '<span class="track-chip">' + TRACK_NAMES[state.track] + '</span></div>' +
       '<p><strong>Scenario:</strong> ' + v.scenario + '</p><p style="margin-top:10px;"><strong>Your task:</strong> ' + v.task + '</p>' +
       '<p style="margin-top:10px;"><strong>Expected output:</strong></p><pre class="expected">' + escapeHtml(v.expected) + '</pre>' +
-      '<textarea id="ed-' + c.id + '" aria-label="Code editor. Press Escape then Tab to leave."></textarea>' +
+      '<p class="editor-help" id="help-ed-' + c.id + '"></p><button class="btn-hint" type="button" data-act="plain" aria-pressed="' + (recall(PLAIN_KEY) === '1') + '">Plain text box (for screen readers)</button><textarea id="ed-' + c.id + '" spellcheck="false" aria-label="Python code" aria-describedby="help-ed-' + c.id + '"></textarea>' +
       '<div class="btn-row"><button class="btn-run" type="button" data-act="run">▶ RUN</button>' +
       '<button class="btn-reset" type="button" data-act="reset">↺ RESET</button>' +
-      '<button class="btn-hint" type="button" data-act="hint">? HINT</button>' +
-      '<button class="btn-hint" type="button" data-act="solution">SHOW SOLUTION</button></div>' +
+      '<button class="btn-hint" type="button" data-act="hint" aria-expanded="false">? HINT</button>' +
+      '<button class="btn-hint" type="button" data-act="solution" aria-expanded="false">SHOW SOLUTION</button></div>' +
       '<div class="hint-box hidden" id="hint-' + c.id + '">' + v.hint + '</div>' +
       '<div class="hint-box hidden" id="sol-' + c.id + '"><strong>One working solution</strong> (type it yourself, then explain each line):<pre class="expected">' + escapeHtml(v.solution) + '</pre></div>' +
       '<div class="gate-output" id="out-' + c.id + '" aria-live="polite"></div>' +
@@ -350,15 +396,23 @@ function renderChallenges(id) {
       const act = e.target.dataset && e.target.dataset.act;
       if (act === 'run') runChallenge(id, c, v, e.target);
       if (act === 'reset') state.editors['ed-' + c.id].setValue(v.starter);
-      if (act === 'hint') toggleHint('hint-' + c.id);
-      if (act === 'solution') toggleHint('sol-' + c.id);
+      if (act === 'plain') {
+        const code = state.editors['ed-' + c.id].getValue();
+        store(PLAIN_KEY, recall(PLAIN_KEY) === '1' ? '0' : '1');
+        renderChallenges(id);
+        state.editors['ed-' + c.id].setValue(code);
+        document.querySelector('#ch-' + c.id + ' [data-act=plain]').focus();
+      }
+      if (act === 'hint') toggleHint('hint-' + c.id, e.target);
+      if (act === 'solution') toggleHint('sol-' + c.id, e.target);
     });
   });
 }
 async function runChallenge(id, c, v, btn) {
   const out = document.getElementById('out-' + c.id);
   const st = document.getElementById('st-' + c.id);
-  btn.disabled = true;
+  if (btn.getAttribute('aria-disabled') === 'true') return;
+  btn.setAttribute('aria-disabled', 'true');
   out.className = 'gate-output';
   out.textContent = 'Running...';
   st.innerHTML = '';
@@ -379,7 +433,7 @@ async function runChallenge(id, c, v, btn) {
     out.textContent = '⚠ ' + e.message;
     out.className = 'gate-output fail';
   }
-  btn.disabled = false;
+  btn.removeAttribute('aria-disabled');
 }
 
 // ===== BOOT =====

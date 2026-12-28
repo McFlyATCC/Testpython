@@ -1320,7 +1320,7 @@ def test_parse_valid_packet(valid_packet_line):
 def test_parse_too_few_fields():
     with pytest.raises(ValueError):       # passes only if ValueError is raised
         parse_packet_line("192.168.1.5,10.0.0.1,443")`) +
-        tip('<strong>pytest does not run on this page.</strong> Install it on your computer with <code>pip install pytest</code>. Here you practice with plain <code>assert</code>, which is the part that does the checking in both places.') +
+        tip('<strong>pytest does not run on this page.</strong> Install it on your computer with <code>python -m pip install pytest</code>. Here you practice with plain <code>assert</code>, which is the part that does the checking in both places.') +
         everyday('your file is <code>test_sales_monitor.py</code> and the first line of data is <code>"downtown,ben,61000,104,MOBILE,NEW"</code>.')) +
       panel('', 'Test the Boundary', `
         <p>The rule is "flag it when the count is <strong>more than</strong> the threshold." Bugs collect right at the edge, so test three points. With a threshold of 3:</p>
@@ -1780,12 +1780,12 @@ for _n in ("0", "-3"):
           <li>One screenshot of the Part A report</li>
           <li>One screenshot of <code>pytest -v</code> passing and one run of your Part B tool</li>
         </ul>
-        <p><strong>In one 3-6 minute video:</strong></p>
+        <p><strong>In one 3-6 minute video</strong> (voice only is fine; you do not need to be on camera):</p>
         <ul style="margin:8px 0 12px 22px;">
           <li>Part A: run the checker, then walk through one recursive call and how the path is built</li>
           <li>Part B: old code next to new code, <code>pytest</code> running, and one run with a bad file name</li>
         </ul>
-        <p><strong>Also by Sunday:</strong> take Quiz 6 (20 questions, 10 from each part) and pick a capstone idea, security or everyday. The capstone starts Monday, February 22.</p>`);
+        <p><strong>Also by Sunday:</strong> take Quiz 6 (20 questions, 10 from each part, with a 30-minute limit once you start). You may retake it until the due date, and your highest score counts. It uses the Security Track names, so Everyday Track students should review the track table in the Assignment Guide first. Then pick a capstone idea, security or everyday. The capstone starts Monday, February 22.</p>`);
     },
   });
 
