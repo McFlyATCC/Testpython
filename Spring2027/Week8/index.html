@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OPERATION: SHIP IT | CVNP2646 Week 8</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css">
+  <link rel="stylesheet" href="../shared/style.css">
+</head>
+<body>
+  <div id="crt-overlay"></div>
+
+  <header id="site-header">
+    <div class="header-inner">
+      <div class="terminal-badge"><a href="../index.html" style="color:inherit;">CVNP2646</a> // WEEK 8 // CAPSTONE HARDENING AND DEMO</div>
+      <h1 id="site-title">OPERATION: SHIP IT</h1>
+      <p id="site-subtitle">Test it, document it, demo it, hand it in.</p>
+      <p id="due-line"></p>
+      <div id="global-progress">
+        <div id="progress-bar-fill"></div>
+        <span id="progress-label"></span>
+      </div>
+      <div id="track-switch" role="group" aria-label="Challenge track"></div>
+    </div>
+  </header>
+
+  <nav id="mission-map" aria-label="Mission navigation"></nav>
+  <div id="pyodide-loader" class="hidden" role="status"></div>
+
+  <div id="briefing-panel" class="hidden">
+    <div class="briefing-inner">
+      <span class="briefing-label">▶ COMMANDER ZHANG //</span>
+      <span id="briefing-text"></span>
+      <span class="cursor-blink">█</span>
+    </div>
+  </div>
+
+  <main id="mission-content"></main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+  <script src="missions.js"></script>
+  <script src="../shared/engine.js"></script>
+</body>
+</html>
