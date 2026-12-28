@@ -67,7 +67,7 @@ const WEEK = {
           '<tr><td>Mon Jan 18</td><td>College closed for Martin Luther King Jr. Day. The week is open if you want a head start.</td></tr>' +
           '<tr><td>By Wed Jan 20</td><td>Part A: Python Academy page, Missions 01 to 03, Tasks 1 to 3</td></tr>' +
           '<tr><td>Thu Jan 21 to Sat Jan 23</td><td>Part B: Python with JSON and Files page, Missions 04 to 07, Tasks 4 to 6</td></tr>' +
-          '<tr><td>Sun Jan 24</td><td>Final push, one 3-6 minute video, one PDF, and Quiz 2. Everything is due at 11:59 pm Central.</td></tr></tbody></table>') +
+          '<tr><td>Sun Jan 24</td><td>Final push, one 3-6 minute video (your face must be visible), one PDF, and Quiz 2. Everything is due at 11:59 pm Central.</td></tr></tbody></table>') +
         w2Panel('blue', 'Pick a Track',
           '<p>Every challenge comes in two versions. The <strong>Security Track</strong> uses accounts, ports, and logs. The <strong>Everyday Track</strong> uses libraries, bakeries, trails, and hockey. The Python and the difficulty are the same. Switch any time with the buttons at the top of the page. Either version counts.</p>') +
         w2Quiz(0, 'Orientation Check: 3 Questions', [
@@ -1252,13 +1252,14 @@ assert "Good: 2  Reprint: KALE-02, tomato" in STDOUT, "Keep the print line at th
           '<tr><td>Backup</td><td>Hard drive dies? The code is on GitHub.</td></tr>' +
           '<tr><td>Rollback</td><td>New version breaks things? <code>git revert</code>.</td></tr></tbody></table>' +
           w2Code(String.raw`
-git status                       # what changed? run this constantly
-git add part_a/hex_converter.py  # stage one file
-git add .                        # or stage everything in this folder
+# Run these in your repository folder. A new VS Code terminal opens there.
+git status                             # what changed? run this constantly
+git add week2/part_a/hex_converter.py  # stage one file (or color_converter.py)
+git add .                              # or stage everything that changed
 git commit -m "Add hex_converter.py with three test values"
-git push                         # upload to GitHub
+git push                               # upload to GitHub
 
-git log --oneline                # history, for your own review`, 'bash') +
+git log --oneline                      # history, for your own review`, 'bash') +
           '<div class="hint-box"><strong>Write messages for a stranger.</strong> "updates" says nothing. "Add rating_reporter.py for movie verdicts" says everything. Commit after each task, because Screenshot 4 shows your commit history.</div>') +
         w2Panel('red', 'Review AI Code Before You Trust It',
           '<p>Copilot and ChatGPT write code that looks right. Your job is to prove it. Ask four questions every time:</p>' +
@@ -1389,7 +1390,7 @@ assert "'250' False" in STDOUT, "Keep the loop at the bottom that prints the sam
             'Screenshot 4: GitHub commit history with your username',
             'Part A reflection, 1-2 sentences',
             'Part B reflection, 1-2 sentences, plus your AI tool usage']) +
-          '<p style="margin-top:14px;"><strong>Also due Sunday:</strong> Quiz 2, 20 questions, 10 from each part.</p>' +
+          '<p style="margin-top:14px;"><strong>Also due Sunday:</strong> Quiz 2, 10 questions from each part. 20 questions, 30-minute limit once you start. You may retake it until the due date, and your highest score counts.</p>' +
           '<div class="hint-box">Test your video link in a private browser window. If it asks you to sign in, your instructor cannot watch it.</div>');
       },
     },

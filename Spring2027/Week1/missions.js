@@ -86,7 +86,7 @@ const WEEK = (function () {
       briefing: 'Tools first. Git records every change you make, and GitHub keeps a copy your team can see. Four commands carry your work from your computer to the world: clone, add, commit, push. Learn the order. You will use it every week.',
       render: function () {
         return panel('Check Your Installs',
-          '<p>After you install Python, VS Code, and Git, open a <strong>new</strong> terminal and run these two commands. A terminal that was open before the install will not see the new programs.</p>' +
+          '<p>After you install Python, VS Code, and Git, open a <strong>new</strong> terminal and run these two commands. A terminal that was open before the install will not see the new programs. If VS Code was open too, close it and open it again.</p>' +
           term('python --version\ngit --version') +
           list(['On Mac and Linux, type <code>python3</code> instead of <code>python</code>.', 'On Windows, check <strong>Add python.exe to PATH</strong> in the installer. If you skip it, Windows says <code>\'python\' is not recognized</code>.']) +
           '<p style="margin-top:10px;">Then tell Git who you are. You do this once:</p>' +
@@ -534,7 +534,7 @@ assert "Books left before the limit: 2" in STDOUT, "The last line should print B
           '<p>Open all four cards to unlock the questions.</p>' +
           cards('RUN', [
             ['Why use one?', '<p>Project A needs one version of a library, and Project B needs another. Installed globally, only one version can win.</p><p style="margin-top:8px;">A virtual environment (venv) gives each project its own set of libraries. A venv for a packet tool and a venv for a café menu printer never get in each other\'s way.</p>'],
-            ['Create and activate', term('# Create it, outside your repository folder\npython -m venv week1_env\n\n# Activate on Windows\nweek1_env\\Scripts\\activate\n\n# Activate on Mac or Linux\nsource week1_env/bin/activate') + '<p>Your prompt now starts with <code>(week1_env)</code>. Type <code>deactivate</code> to leave.</p>'],
+            ['Create and activate', term('# Create it, outside your repository folder\npython -m venv week1_env\n\n# Activate on Windows\nweek1_env\\Scripts\\activate\n\n# Activate on Mac or Linux\nsource week1_env/bin/activate') + '<p>Your prompt now starts with <code>(week1_env)</code>. Type <code>deactivate</code> to leave.</p><p style="margin-top:8px;">On Windows, use Command Prompt, not the VS Code terminal. If you see <code>running scripts is disabled</code>, you are in PowerShell: type <code>cmd</code>, press Enter, and activate again.</p>'],
             ['Install and share', term('# Security example\npip install scapy\n\n# Everyday example\npip install rich\n\n# Save the list of libraries\npip freeze > requirements.txt') + '<p>Share <code>requirements.txt</code>, not the environment folder. Anyone can rebuild it with <code>pip install -r requirements.txt</code>.</p>'],
             ['Already built in', '<p>The standard library comes with Python, so there is nothing to install. One example is <code>hashlib</code>:</p>' + py('import hashlib\n\ntext = "hello"\nprint(hashlib.sha256(text.encode()).hexdigest())') + '<p>A SHA-256 hash is a 64-character fingerprint. Change one letter and the whole fingerprint changes. That is how you check that a downloaded tool, or a saved recipe file, has not changed. MD5 is older and no longer safe for security work.</p>'],
           ])) +
@@ -1107,7 +1107,7 @@ assert STDOUT.count("INVALID") == 4 and "✓ VALID" in STDOUT, "Keep the test lo
           '<tr><td>8</td><td><code>python_basics.py</code> and its output</td></tr>' +
           '<tr><td>9</td><td>Your GitHub repository: username, README, and all four Python files in <code>week1</code></td></tr>' +
           '<tr><td>10</td><td>Your GitHub commits page with Part A and Part B messages</td></tr></table></div>' +
-          list(['End with a reflection of 2 to 4 sentences covering both parts.', 'Never test with a password you really use. Your repository is public.', 'Take Quiz 1: 20 questions on both parts, due the same night.'])) +
+          list(['End with a reflection of 2 to 4 sentences covering both parts.', 'Never test with a password you really use. Your repository is public.', 'Take Quiz 1, due the same night. 20 questions, 30-minute limit once you start. You may retake it until the due date, and your highest score counts.'])) +
         panel('Where to Get Help', '<p>The Week 1 Assignment Guide shows every step for both tracks. If an install won\'t work, message your instructor early in the week. Everything else depends on it.</p>', 'blue');
       },
     },

@@ -936,7 +936,7 @@ for number, line in enumerate(log_file, start=1):
         continue
     # from here on, data is safe to use`) + `
           <p><code>enumerate()</code> adds a counter to any loop. With <code>start=1</code> the numbers match the line numbers in your editor, so a warning points straight at the bad line.</p>
-          <p style="margin-top:12px;"><code>data.get("user", "UNKNOWN")</code> or <code>data.get("route", "UNKNOWN")</code> reads a key that may be missing. Square brackets would raise a KeyError.</p>`) +
+          <p style="margin-top:12px;"><code>data.get("user", "UNKNOWN")</code> or <code>data.get("route", "UNKNOWN")</code> reads a key that may be missing. Square brackets would raise a KeyError. If the key is there but empty, as in <code>user=</code>, write <code>data.get("user") or "UNKNOWN"</code>.</p>`) +
         w3Panel('The Line With No Time', 'blue', `
           <p>Line 9 of both test logs has a date but no time:</p>` +
           w3Text(`
@@ -1392,18 +1392,18 @@ assert dict(r) == {"Clinic": 2, "UNKNOWN": 1}, f"Count by the field you are give
         w3Panel('What to Submit by Sunday, January 31, 11:59 pm Central', 'blue', `
           <p><strong>In your GitHub <code>week3/</code> folder</strong></p><ul>` +
           item('<code>README.md</code>: one page covering both parts, naming your track for each') +
-          item('<code>part_a/</code>: <code>organizer.py</code>, <code>organization_report.json</code>, <code>organization_report.txt</code>') +
+          item('<code>part_a/</code>: <code>organizer.py</code>, <code>organization_report.json</code>, <code>organization_report.txt</code>. Make a fresh test folder before each run.') +
           item('<code>part_b/</code>, Security Track: <code>auth_scanner.py</code>, <code>auth_test.log</code>, <code>incident_report.json</code>, <code>incident_report.txt</code>') +
           item('<code>part_b/</code>, Everyday Track: <code>bus_scanner.py</code>, <code>bus_test.log</code>, <code>service_report.json</code>, <code>service_report.txt</code>') + `
           </ul><p style="margin-top:12px;"><strong>Before you commit</strong></p><ul>` +
-          item('Part A counts on the test folder: 18 files, 17 organized, 2 warnings') +
+          item('Part A counts on the test folder: 18 files, 17 organized, 2 warnings. Do not warn about your own category folders, such as <code>documents</code>.') +
           item('Part B counts on the 20-line log: 17 events, 13 bad, 3 parse errors, 76.5% (or 16, 12, 4, and 75.0% if you check for a real time)') +
           item('Neither tool crashes on the bad data, and both JSON files load with <code>json.load()</code>') +
           item('Functions have docstrings, and you can explain every line') + `
           </ul><p style="margin-top:12px;"><strong>In Brightspace</strong></p><ul>` +
           item('<code>CVNP2646_W3_LASTNAME_FIRSTNAME.pdf</code> with your name, GitHub link, video link, track for each part, and a 3-4 sentence reflection') +
           item('One video, 3-6 minutes, covering both parts. Voice only is fine. Check that the link opens for someone else.') +
-          item('Quiz 3: 20 questions, 10 from each part') + '</ul>');
+          item('Quiz 3: 20 questions, 30-minute limit once you start. You may retake it until the due date, and your highest score counts. Questions use the Security Track names.') + '</ul>');
       },
     },
   ],

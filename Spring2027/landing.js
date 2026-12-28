@@ -6,7 +6,7 @@ const WEEKS = [
   { week: 5, opens: "2027-02-08", due: "2027-02-14", title: "Roll Call", role: "Inventory tracker and permissions auditor", mission: "Score an inventory by risk, then audit who belongs where." },
   { week: 6, opens: "2027-02-15", due: "2027-02-21", title: "Steady State", role: "Drift checker and refactor", mission: "Compare nested data, then clean up and test messy code." },
   { week: 7, opens: "2027-02-22", due: "2027-02-28", title: "Blueprint to Build", role: "Capstone proposal and MVP", mission: "Scope a small tool, design its data, and get a first version running." },
-  { week: 8, opens: "2027-03-01", due: "2027-03-05", title: "Ship It", role: "Capstone hardening and demo", mission: "Test it, document it, demo it, hand it in." }
+  { week: 8, opens: "2027-03-01", early: "2027-02-21", due: "2027-03-05", title: "Ship It", role: "Capstone hardening and demo", mission: "Test it, document it, demo it, hand it in." }
 ];
 const CARD_TONES = ["#63d5ff", "#5de8d2", "#86d54f", "#ffe26a", "#ffb85c", "#ff7b8e", "#b595ff"];
 
@@ -44,7 +44,7 @@ WEEKS.forEach((item, index) => {
   add(card, "h3", "week-title", `Operation: ${item.title}`);
   add(card, "p", "week-role", item.role);
   add(card, "p", "week-mission", item.mission);
-  add(card, "p", "week-due", `Opens ${formatDate(item.opens)}. Due ${formatDate(item.due)}.`);
+  add(card, "p", "week-due", `Opens ${formatDate(item.opens)}${item.early ? ` (early access ${formatDate(item.early)})` : ""}. Due ${formatDate(item.due)}.`);
   add(card, "a", "week-link", `Open Week ${item.week}`).href = `Week${item.week}/index.html`;
 });
 

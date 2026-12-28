@@ -82,7 +82,7 @@ const WEEK = (function () {
   // ===================================================
   {
     key: 'scope', label: 'SCOPE', part: 'A', quizTotal: 4,
-    briefing: 'Most capstones fail on day one, by being too big. Learn to spot the right size before you fall in love with an idea.',
+    briefing: 'Most capstones fail on day one, by being too big. Learn to spot the right size before you choose an idea.',
     render: function () {
       return panel('blue', 'The Right Size',
         '<p>You have about 7 hours for the project this week, and four days to build. A project the right size has:</p>' +
@@ -693,7 +693,7 @@ assert "Cactus | ok | False" in STDOUT, "The class works. Now keep the loop that
       const items = [
         ['src/', 'YOUR CODE', '<code>models.py</code> holds your class. <code>main.py</code> reads arguments, calls the steps in order and handles errors. Both files are in the same folder, so <code>from models import ThreatEvent</code> works when you run <code>python src/main.py</code>.'],
         ['data/', 'INPUT AND OUTPUT', 'Your sample input, the report your tool writes, and the text summary. Submit all of them, so a reader can see what the tool does without running it.'],
-        ['README.md and AI_USAGE.md', 'DOCUMENTS', 'README: what it does, how to run it, one example command that works. AI_USAGE.md: one entry per AI session, started now. It is graded in Week 8 and is very hard to rebuild from memory.'],
+        ['README.md and AI_USAGE.md', 'DOCUMENTS', 'README: what it does, how to run it, one example command that works. AI_USAGE.md: one entry per AI session, started now. It is graded in Week 8 and is very hard to rebuild from memory. If you use little or no AI, log the help sources you do use (documentation, a course page, a classmate).'],
         ['tests/ and requirements.txt', 'WEEK 8', 'Create <code>tests/</code> now and leave it empty until next week. <code>requirements.txt</code> lists extra packages. If you only use the standard library, it stays nearly empty until you add pytest.'],
       ];
       return panel('blue', 'Project Structure First',
@@ -707,16 +707,28 @@ assert "Cactus | ok | False" in STDOUT, "The class works. Now keep the loop that
 │   ├── report.json
 │   └── summary.txt
 ├── tests/            (Week 8)
+├── .gitignore
 ├── AI_USAGE.md
 ├── README.md
 └── requirements.txt`) +
+        p('Windows: use Command Prompt, as in Week 1. Mac or Linux: use Terminal. Make the folders:') +
         code('terminal', String.raw`mkdir capstone
 cd capstone
 mkdir src data tests
-git init
-git add .
+git init`) +
+        p('Copy your JSON files into <code>data/</code>. In VS Code, create a file named <code>.gitignore</code> in the capstone folder with these three lines. Git then skips files that Python makes for itself.') +
+        code('.gitignore', String.raw`__pycache__/
+venv/
+*.log`) +
+        p('Git now skips every file that ends in <code>.log</code>. If your project needs a log file as sample data, name it with <code>.txt</code>, for example <code>data/auth_log.txt</code>.') +
+        p('Then make the first commit:') +
+        code('terminal', String.raw`git add .
 git commit -m "Proposal and sample data"`) +
-        tip('Then create an empty repository on GitHub and push to it. Never commit passwords, API keys or real people\'s private data. Git does not track empty folders, so <code>tests/</code> will not show on GitHub until it has a file in it.')) +
+        p('Make this folder outside your CVNP2646-CourseWork folder. On GitHub, create a new repository. Choose <strong>Public</strong> and do <strong>not</strong> add a README. Then connect the two, with your own username and project name:') +
+        code('terminal', String.raw`git branch -M main
+git remote add origin https://github.com/YourUsername/your-project.git
+git push -u origin main`) +
+        tip('Open the link in a private browser window to check that it works. Never commit passwords, API keys or real people\'s private data. Git does not track empty folders, so <code>tests/</code> will not show on GitHub until it has a file in it.')) +
       panel('', 'Why Each Piece Exists',
         '<p style="color:var(--text-dim); font-size:0.85em;">Read and click each card. The questions open after all four.</p><div class="concept-grid">' +
         items.map(function (c, i) {
@@ -1094,7 +1106,7 @@ assert _P("check_sum.txt").read_text().strip() == "Overdue plants: 2 of 4", "For
   // ===================================================
   {
     key: 'cli', label: 'CLI', part: 'B', quizTotal: 2,
-    briefing: 'It runs with fixed file names. Now let someone else drive, and make sure a typo does not take the tool down.',
+    briefing: 'It runs with fixed file names. Now let other people choose the files, and make sure that a typing mistake does not crash the tool.',
     render: function () {
       return panel('blue', 'argparse: Let the User Choose the Files',
         '<p>Add this only after the pipeline works. It replaces the fixed file names.</p>' +
@@ -1512,15 +1524,15 @@ assert "Kitchen: Fern, Basil" in STDOUT, "The function works. Now keep the loop 
     briefing: 'Last stop. Four questions, then one package. Submit something that runs.',
     render: function () {
       return panel('', 'What to Submit',
-        '<p>One submission in Brightspace for both parts, by <strong>Sunday, February 28, 11:59 pm Central</strong>. 45 points.</p>' +
+        '<p>One submission in Brightspace for both parts, by <strong>Sunday, February 28, 11:59 pm Central</strong>. 45 points. Brightspace Grades shows some items on a larger scale. Your percentage stays the same: 40 out of 45 here appears as 80 out of 90 in Grades.</p>' +
         '<div class="concept-grid"><div class="concept-card"><h3>1. One PDF</h3><p><code>CVNP2646_W7_LASTNAME_FIRSTNAME.pdf</code></p>' +
-        '<ul style="margin:10px 0 0 20px;"><li>Proposal, 1-2 pages, with your class sketch</li><li>Exactly three must-haves, at most two nice-to-haves</li><li>Day-by-day timeline to March 5</li><li>Checkpoint write-up, 1 page, all four sections</li></ul></div>' +
-        '<div class="concept-card"><h3>2. Your repository</h3><p>GitHub link, or a ZIP of the project</p>' +
+        '<ul style="margin:10px 0 0 20px;"><li>Proposal, 1-2 pages, with your class sketch</li><li>Exactly three must-haves, at most two nice-to-haves</li><li>Day-by-day timeline to March 5</li><li>Checkpoint write-up, 1 page, all four sections</li><li>Your GitHub repository link at the top of page 1</li></ul></div>' +
+        '<div class="concept-card"><h3>2. Your repository</h3><p>On GitHub, set to Public. A ZIP is accepted this week only if GitHub is giving you trouble. You need the link by Wednesday, March 3.</p>' +
         '<ul style="margin:10px 0 0 20px;"><li>Source code that runs with the exact command in the README</li><li>Sample input JSON, and the output JSON your tool wrote</li><li>At least one class that does real work</li><li>A missing file gives a clear message, not a crash</li><li>Logging or printed messages show progress</li><li><code>README.md</code> and <code>AI_USAGE.md</code></li></ul></div></div>' +
         p('No video and no quiz this week. If your design changed while you were building, leave the proposal as you wrote it on Wednesday and explain the change in the checkpoint.') +
         tip('Do not submit one of the sample projects, or the reminder tool from these missions, as your capstone. Your class, data and rules must be your own.')) +
       panel('blue', 'Head Start on Week 8',
-        '<p>Week 8 opens Monday, March 1 and everything is due <strong>Friday, March 5</strong>. Install pytest now with <code>python -m pip install pytest</code>, and write down the values right at your limits. They are your first tests. Your repository goes up for peer review by Wednesday, March 3.</p>') +
+        '<p>Week 8 work starts Monday, March 1 and everything is due <strong>Friday, March 5</strong>. Install pytest now with <code>python -m pip install pytest</code>, and write down the values right at your limits. They are your first tests. Your repository link goes into GitHub Links and Peer Review by Wednesday, March 3.</p><p>Peer review is graded separately from the capstone: 100 points, the whole Discussions part of your grade (10%). 20 points for posting your repo link by Wednesday, March 3; 40 points for each of two reviews by Friday, March 5.</p>') +
       quiz(9, 'Final Check', [
         ['Which feature list fits the assignment?', 2, ['Eight must-haves, so that there is plenty to grade', 'One must-have and five nice-to-haves', 'Three must-haves and one nice-to-have', 'Three must-haves that need a live API']],
         ['You added a nice-to-have on Saturday, and now the main report is wrong. What is the best move?', 0, ['Go back to the last working commit and submit that version', 'Submit the broken version, because it has more features', 'Delete the sample data so the problem does not show', 'Edit <code>report.json</code> by hand and submit it']],
