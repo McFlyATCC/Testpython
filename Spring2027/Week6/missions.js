@@ -1785,7 +1785,7 @@ for _n in ("0", "-3"):
           <li>Part A: run the checker, then walk through one recursive call and how the path is built</li>
           <li>Part B: old code next to new code, <code>pytest</code> running, and one run with a bad file name</li>
         </ul>
-        <p><strong>Also by Sunday:</strong> take Quiz 6 (20 questions, 10 from each part, with a 30-minute limit once you start). You may retake it until the due date, and your highest score counts. It uses the Security Track names, so Everyday Track students should review the track table in the Assignment Guide first. Then pick a capstone idea, security or everyday. The capstone starts Monday, February 22.</p>`);
+        <p><strong>Also by Sunday:</strong> take Quiz 6 (20 questions, 10 from each part, with a 30-minute limit once you start). It closes at the due time. You may retake it until then, and your highest score counts. Your lowest weekly quiz is dropped. It uses the Security Track names, so Everyday Track students should review the track table in the Assignment Guide first. Then pick a capstone idea, security or everyday. The capstone starts Monday, February 22.</p>`);
     },
   });
 

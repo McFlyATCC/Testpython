@@ -1403,7 +1403,7 @@ assert dict(r) == {"Clinic": 2, "UNKNOWN": 1}, f"Count by the field you are give
           </ul><p style="margin-top:12px;"><strong>In Brightspace</strong></p><ul>` +
           item('<code>CVNP2646_W3_LASTNAME_FIRSTNAME.pdf</code> with your name, GitHub link, video link, track for each part, and a 3-4 sentence reflection') +
           item('One video, 3-6 minutes, covering both parts. Voice only is fine. Check that the link opens for someone else.') +
-          item('Quiz 3: 20 questions, 30-minute limit once you start. You may retake it until the due date, and your highest score counts. Questions use the Security Track names.') + '</ul>');
+          item('Quiz 3: 20 questions, 30-minute limit once you start. It closes at the due time. You may retake it until then, and your highest score counts. Your lowest weekly quiz is dropped. Questions use the Security Track names.') + '</ul>');
       },
     },
   ],

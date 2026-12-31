@@ -68,7 +68,7 @@ const WEEK = {
             <tr><td><strong>Fri,&nbsp;Mar&nbsp;5</strong></td><td>Peer fixes, last check, submit</td><td><strong>One package, two peer reviews, Final Quiz</strong></td></tr>
           </tbody></table>
           <div class="hint-box"><strong>There is no weekend after this deadline.</strong> Friday, March 5 is the last day of the course. If something breaks, message your instructor by Thursday.</div>
-          <p>Peer review is graded separately from the capstone: 100 points, the whole Discussions part of your grade (10%). 20 points for posting your repo link by Wednesday, March 3; 40 points for each of two reviews by Friday, March 5.</p>`) +
+          <p>Peer review is graded separately from the capstone: 100 points, the whole Discussions part of your grade (11%). 20 points for posting your repo link by Wednesday, March 3; 40 points for each of two reviews by Friday, March 5.</p>`) +
         w8Panel('red', 'What Week 8 Is NOT', `
           <ul class="list">
             <li><strong>NOT adding features.</strong> New features without tests make the project harder to defend, not better.</li>
@@ -1159,7 +1159,7 @@ def summarize_checkouts(checkouts):
     # A set removes repeats; sorted() keeps the order the same on every run
     ...`)) +
           w8Panel('amber', 'Peer Review: Post Wednesday, Review by Friday', `
-            <p>Peer review is graded separately from the capstone: 100 points, the whole Discussions part of your grade (10%). 20 points for posting your repo link by Wednesday, March 3; 40 points for each of two reviews by Friday, March 5.</p>
+            <p>Peer review is graded separately from the capstone: 100 points, the whole Discussions part of your grade (11%). 20 points for posting your repo link by Wednesday, March 3; 40 points for each of two reviews by Friday, March 5.</p>
             <p><strong>By Wednesday, March 3:</strong> post your repo link in <strong>GitHub Links and Peer Review</strong>, with one or two sentences on what your tool does and one thing you want feedback on. Open the link in a private browser window first. A private repo cannot be reviewed.</p>
             <p><strong>By Friday, March 5:</strong> review two classmates' projects, from either track. Clone, follow the README, run the tool and the tests, then write:</p>
             <ol>
@@ -1385,7 +1385,7 @@ assert len(str(AI_LOG.get("why", "")).split()) >= 5, "Write a full sentence in A
             <tr><td><strong>Live demo</strong><br>3 to 4 minutes</td><td>Run on a file with two broken events, open the report, show <code>is_critical()</code>, run the tests.</td><td>Run on a file with two broken records, open the report, show <code>is_overdue()</code>, run the tests.</td></tr>
             <tr><td><strong>Impact</strong><br>30 seconds</td><td>The analyst starts with a short list.</td><td>The volunteer sends reminders instead of searching.</td></tr>
           </tbody></table>
-          <p>During the live demo, highlight 2 or 3 key features. The whole video stays between 3 and 5 minutes. Voice only is fine; you do not need to be on camera.</p>`) +
+          <p>During the live demo, highlight 2 or 3 key features. The whole video stays between 3 and 5 minutes. Voice only is fine; showing your face is preferred, not required.</p>`) +
         w8Panel('', 'Before You Press Record', `
           <ul class="list">
             <li>Terminal font 16pt or larger. Notifications off</li>
@@ -1591,7 +1591,7 @@ assert "3 of 5 checkouts are overdue (60%)" in STDOUT, "Keep the lines at the bo
           <ul class="list">
             <li>Repo link posted in GitHub Links and Peer Review by Wednesday, March 3 (20 points)</li>
             <li>Two peer reviews by Friday, March 5 (40 points each)</li>
-            <li>Final Quiz by Friday, March 5: 50 questions, one attempt, 90-minute limit once you start. Every question comes from the Week 1 to 6 quiz pools, so review those quizzes.</li>
+            <li>Final Quiz by Friday, March 5: 50 questions, one attempt, 90-minute limit once you start. You may use your notes. Every question comes from the Week 1 to 6 quiz pools, so review those quizzes.</li>
             <li>Course-end survey, open through March 5</li>
           </ul>
           <div class="hint-box"><strong>Open both links in a private browser window before you submit.</strong> A link your instructor cannot open cannot be graded.</div>`);

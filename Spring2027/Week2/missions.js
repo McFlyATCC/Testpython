@@ -67,7 +67,7 @@ const WEEK = {
           '<tr><td>Mon Jan 18</td><td>College closed for Martin Luther King Jr. Day. The week is open if you want a head start.</td></tr>' +
           '<tr><td>By Wed Jan 20</td><td>Part A: Python Academy page, Missions 01 to 03, Tasks 1 to 3</td></tr>' +
           '<tr><td>Thu Jan 21 to Sat Jan 23</td><td>Part B: Python with JSON and Files page, Missions 04 to 07, Tasks 4 to 6</td></tr>' +
-          '<tr><td>Sun Jan 24</td><td>Final push, one 3-6 minute video (your face must be visible), one PDF, and Quiz 2. Everything is due at 11:59 pm Central.</td></tr></tbody></table>') +
+          '<tr><td>Sun Jan 24</td><td>Final push, one 3-6 minute video (audio only is fine; showing your face is preferred), one PDF, and Quiz 2. Everything is due at 11:59 pm Central.</td></tr></tbody></table>') +
         w2Panel('blue', 'Pick a Track',
           '<p>Every challenge comes in two versions. The <strong>Security Track</strong> uses accounts, ports, and logs. The <strong>Everyday Track</strong> uses libraries, bakeries, trails, and hockey. The Python and the difficulty are the same. Switch any time with the buttons at the top of the page. Either version counts.</p>') +
         w2Quiz(0, 'Orientation Check: 3 Questions', [
@@ -1383,14 +1383,14 @@ assert "'250' False" in STDOUT, "Keep the loop at the bottom that prints the sam
           '<p style="margin-top:14px;"><strong>In Brightspace, one PDF named <code>CVNP2646_W2_LASTNAME_FIRSTNAME.pdf</code> with:</strong></p>' + w2List([
             'Your name, the date, and the track you used for each part',
             'Your GitHub repository URL',
-            'Your video URL: one video, 3-6 minutes, covering both parts, with your face visible',
+            'Your video URL: one video, 3-6 minutes, covering both parts (audio only is fine; showing your face is preferred)',
             'Screenshot 1: Task 1 output with both test cases',
             'Screenshot 2: Task 2 output with all three score levels',
             'Screenshot 3: Task 3 output with all three hex-to-decimal conversions',
             'Screenshot 4: GitHub commit history with your username',
             'Part A reflection, 1-2 sentences',
             'Part B reflection, 1-2 sentences, plus your AI tool usage']) +
-          '<p style="margin-top:14px;"><strong>Also due Sunday:</strong> Quiz 2, 10 questions from each part. 20 questions, 30-minute limit once you start. You may retake it until the due date, and your highest score counts.</p>' +
+          '<p style="margin-top:14px;"><strong>Also due Sunday:</strong> Quiz 2, 10 questions from each part. 20 questions, 30-minute limit once you start. It closes at the due time. You may retake it until then, and your highest score counts. Your lowest weekly quiz is dropped.</p>' +
           '<div class="hint-box">Test your video link in a private browser window. If it asks you to sign in, your instructor cannot watch it.</div>');
       },
     },
