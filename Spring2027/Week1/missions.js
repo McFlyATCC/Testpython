@@ -1107,7 +1107,7 @@ assert STDOUT.count("INVALID") == 4 and "✓ VALID" in STDOUT, "Keep the test lo
           '<tr><td>8</td><td><code>python_basics.py</code> and its output</td></tr>' +
           '<tr><td>9</td><td>Your GitHub repository: username, README, and all four Python files in <code>week1</code></td></tr>' +
           '<tr><td>10</td><td>Your GitHub commits page with Part A and Part B messages</td></tr></table></div>' +
-          list(['End with a reflection of 2 to 4 sentences covering both parts.', 'Never test with a password you really use. Your repository is public.', 'Take Quiz 1, due the same night. 20 questions, 30-minute limit once you start. You may retake it until the due date, and your highest score counts.'])) +
+          list(['End with a reflection of 2 to 4 sentences covering both parts.', 'Never test with a password you really use. Your repository is public.', 'Take Quiz 1, due the same night. 20 questions, 30-minute limit once you start. It closes at the due time. You may retake it until then, and your highest score counts. Your lowest weekly quiz is dropped.'])) +
         panel('Where to Get Help', '<p>The Week 1 Assignment Guide shows every step for both tracks. If an install won\'t work, message your instructor early in the week. Everything else depends on it.</p>', 'blue');
       },
     },

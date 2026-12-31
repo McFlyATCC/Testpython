@@ -1745,9 +1745,9 @@ function renderFinal() {
       <li><strong>Part B, Everyday Track:</strong> start from the three calendars in the Week 4 module and match the sample report first. Then add at least 2 events to each, including one more duplicate (repeated from a different file) and one more invalid record.</li>
       <li><strong>Part B, both tracks:</strong> ten separate functions, error handling when a file will not load, and all three output files.</li>
       <li><strong>README.md:</strong> overview and usage, design of each part, testing, AI usage, and challenges.</li>
-      <li><strong>One video, 3-6 minutes,</strong> face visible, showing both parts running. Push your code before you record.</li>
+      <li><strong>One video, 3-6 minutes,</strong> with clear audio, showing both parts running. Push your code before you record.</li>
       <li><strong>One PDF</strong> named <code>CVNP2646_W4_LASTNAME_FIRSTNAME.pdf</code> with your name, repository URL, video URL, and a 3-4 sentence reflection.</li>
-      <li><strong>Quiz 4:</strong> 20 questions, 30-minute limit once you start. You may retake it until the due date, and your highest score counts. Questions use the Security Track names.</li>
+      <li><strong>Quiz 4:</strong> 20 questions, 30-minute limit once you start. It closes at the due time. You may retake it until then, and your highest score counts. Your lowest weekly quiz is dropped. Questions use the Security Track names.</li>
     </ul>
     <p>The Mid-Course Survey is open until Friday, February 12. It takes about 5 minutes.</p>
   </div>`;
